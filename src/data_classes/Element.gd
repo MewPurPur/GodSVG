@@ -14,7 +14,7 @@ func _init() -> void:
 	descendant_attribute_changed.connect(_on_descendant_attribute_changed)
 
 func _on_attribute_changed(attribute_name: String) -> void:
-	for child in get_children():
+	for child in get_child_xnodes():
 		if child.is_element():
 			child.ancestor_attribute_changed.emit(attribute_name)
 	if parent != null:
@@ -23,7 +23,7 @@ func _on_attribute_changed(attribute_name: String) -> void:
 		root.any_attribute_changed.emit(xid)
 
 func _on_ancestor_attribute_changed(attribute_name: String) -> void:
-	for child in get_children():
+	for child in get_child_xnodes():
 		if child.is_element():
 			child.ancestor_attribute_changed.emit(attribute_name)
 
@@ -40,7 +40,7 @@ func _on_attribute_value_changed(attribute: Attribute) -> void:
 	attribute_changed.emit(attribute.name)
 
 
-func get_children() -> Array[XNode]:
+func get_child_xnodes() -> Array[XNode]:
 	return _child_elements.duplicate()
 
 func get_child(index: int) -> XNode:
@@ -54,7 +54,7 @@ func get_child_count() -> int:
 
 func get_all_element_descendants() -> Array[Element]:
 	var elements: Array[Element] = []
-	for child in get_children():
+	for child in get_child_xnodes():
 		if child.is_element():
 			elements.append(child)
 			elements += child.get_all_element_descendants()
@@ -62,7 +62,7 @@ func get_all_element_descendants() -> Array[Element]:
 
 func get_all_valid_element_descendants() -> Array[Element]:
 	var elements: Array[Element] = []
-	for child in get_children():
+	for child in get_child_xnodes():
 		if child.is_element() and DB.is_child_element_valid(self.name, child.name):
 			elements.append(child)
 			elements += child.get_all_valid_element_descendants()
@@ -71,7 +71,7 @@ func get_all_valid_element_descendants() -> Array[Element]:
 # Gets the basic XML nodes too.
 func get_all_xnode_descendants() -> Array[XNode]:
 	var xnodes: Array[XNode] = []
-	for child in get_children():
+	for child in get_child_xnodes():
 		xnodes.append(child)
 		if child.is_element():
 			xnodes += child.get_all_xnode_descendants()
@@ -85,7 +85,7 @@ func replace_child(index: int, new_xnode: XNode) -> void:
 	var old_xnode := get_child(index)
 	_child_elements[index] = new_xnode
 	if new_xnode.is_element():
-		for grandchild_element in new_xnode.get_children():
+		for grandchild_element in new_xnode.get_child_xnodes():
 			grandchild_element.parent = new_xnode
 			if new_xnode is ElementSVG:
 				grandchild_element.svg = new_xnode
@@ -177,7 +177,7 @@ func get_attribute_num(attribute_name: String) -> float:
 	# Possibly adjust for percentage.
 	if is_attribute_percentage(attribute_name):
 		var percentage_handling := get_percentage_handling(attribute_name)
-		if percentage_handling == DB.PercentageHandling.FRACTION:
+		if percentage_handling == DB.PercentageHandling.BASIC:
 			return num
 		elif root == self:
 			# TODO Implement this properly.
@@ -280,13 +280,18 @@ func make_attribute_absolute(attrib_name: String) -> void:
 		new_attrib.set_num(get_attribute_num(attrib_name))
 		_attributes[attrib_name] = new_attrib
 
+func get_percentage_handling(attribute_name: String) -> DB.PercentageHandling:
+	if _force_use_basic_attribute_handling(attribute_name):
+		return DB.PercentageHandling.BASIC
+	return DB.get_attribute_default_percentage_handling(attribute_name)
+
 
 # To be overridden in extending classes.
 func _get_own_default(_attribute_name: String) -> String:
 	return ""
 
-func get_percentage_handling(attribute_name: String) -> DB.PercentageHandling:
-	return DB.get_attribute_default_percentage_handling(attribute_name)
+func _force_use_basic_attribute_handling(_attribute_name: String) -> bool:
+	return false
 
 func can_replace(_new_element: String) -> bool:
 	return false

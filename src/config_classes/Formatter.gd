@@ -421,7 +421,7 @@ func _get_indent_string() -> String:
 
 func svg_root_children_to_markup(root_element: ElementRoot) -> String:
 	var markup := ""
-	for child in root_element.get_children():
+	for child in root_element.get_child_xnodes():
 		var new_markup := xnode_to_markup(child)
 		# Remove one level of indentation from each line to maintain proper formatting.
 		var lines := new_markup.split('\n')
@@ -457,7 +457,7 @@ func xnode_to_markup(xnode: XNode, make_attributes_absolute := false) -> String:
 	if make_attributes_absolute:
 		# Add known default value attributes if they are percentage-based.
 		for attrib_name in DB.get_recognized_attributes(element.name):
-			if element.get_percentage_handling(attrib_name) == DB.PercentageHandling.FRACTION:
+			if element.get_percentage_handling(attrib_name) == DB.PercentageHandling.BASIC:
 				continue
 			
 			var already_exists := false
@@ -500,7 +500,7 @@ func xnode_to_markup(xnode: XNode, make_attributes_absolute := false) -> String:
 		markup += '>'
 		if xml_formatting_style != FormattingStyle.COMPACT:
 			markup += '\n'
-		for child in element.get_children():
+		for child in element.get_child_xnodes():
 			markup += xnode_to_markup(child, make_attributes_absolute)
 		if xml_formatting_style != FormattingStyle.COMPACT:
 			markup += _get_indent_string().repeat(element.xid.size())

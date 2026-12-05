@@ -15,7 +15,7 @@ func get_config_warnings() -> PackedStringArray:
 	var initial_opacity := -1.0
 	var has_effective_transition := false
 	
-	for child in get_children():
+	for child in get_child_xnodes():
 		if not child is ElementStop:
 			continue
 		

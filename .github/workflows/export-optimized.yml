@@ -13,9 +13,9 @@ env:
   # Which Godot version to use for exporting (e.g., 4.4.1, 4.5)
   GODOT_VERSION: 4.8
   # Which Godot release to use for exporting (e.g., stable, dev5, rc2)
-  GODOT_RELEASE_TYPE: beta5
+  GODOT_RELEASE_TYPE: rc2
   # Commit hash (found in Github releases)
-  GODOT_COMMIT_HASH: a661dfdbccc664ccca57ad76c2bb5dcd8f3fc768
+  GODOT_COMMIT_HASH: 5ba7e0ac415f3c73859c42241a0c4c174f7d29a1
   # Emscripten version. Should normally be "latest", but if this causes problems, see what Godot itself is using.
   EMSDK_VERSION: latest
   # deprecated=no disables deprecated Godot features, which exist for compat and we don't use.

@@ -2,7 +2,7 @@
 @abstract class_name DB
 
 enum AttributeType {NUMBER, COLOR, NUMBER_LIST, LENGTH_LIST, PATHDATA, ENUM, TRANSFORM_LIST, ID, HREF, UNKNOWN}
-enum PercentageHandling {FRACTION, HORIZONTAL, VERTICAL, NORMALIZED_DIAGONAL}
+enum PercentageHandling {BASIC, HORIZONTAL, VERTICAL, NORMALIZED_DIAGONAL}
 enum NumberRange {ARBITRARY, POSITIVE, UNIT}
 
 
@@ -226,7 +226,7 @@ static func get_attribute_default_percentage_handling(attribute_name: String) ->
 		"stroke-width", "r": return PercentageHandling.NORMALIZED_DIAGONAL
 		"width", "x", "rx", "x1", "x2", "cx", "fx": return PercentageHandling.HORIZONTAL
 		"height", "y", "ry", "y1", "y2", "cy", "fy": return PercentageHandling.VERTICAL
-		_: return PercentageHandling.FRACTION
+		_: return PercentageHandling.BASIC
 
 ## Create an element with initial arbitrary setup values based on that element's user_setup() method.
 static func element_with_setup(name: String, user_setup_values: Array) -> Element:
