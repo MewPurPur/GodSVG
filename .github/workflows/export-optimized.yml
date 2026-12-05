@@ -240,9 +240,16 @@ jobs:
         run: |
           mkdir -p ~/godot-editor
           cd ~/godot-editor
-          wget -q https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-${GODOT_RELEASE_TYPE}/Godot_v${GODOT_VERSION}-${GODOT_RELEASE_TYPE}_macos.universal.zip
-          unzip -a Godot_v${GODOT_VERSION}-${GODOT_RELEASE_TYPE}_macos.universal.zip
-          echo "~/godot-editor/Godot.app/Contents/MacOS" >> $GITHUB_PATH
+
+          if [[ "$(uname -m)" == "arm64" ]]; then
+            ARCH=macos.arm64
+          else
+            ARCH=macos.x86_64
+          fi
+
+          curl -fL "https://downloads.godotengine.org/?flavor=${GODOT_RELEASE_TYPE}&platform=${ARCH}&slug=${ARCH}.zip&version=${GODOT_VERSION}" -o godot.zip
+          unzip -a godot.zip
+          echo "~/godot-editor/Godot.app/Contents/MacOS" >> "$GITHUB_PATH"
 
       - if: ${{ steps.setup.outputs.cache_hit != 'true' }}
         name: Install dependencies
