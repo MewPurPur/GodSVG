@@ -44,9 +44,10 @@ class IconPreviewTileData extends RefCounted:
 		var multiplier := bigger_dimension / maxf(svg_size.x, svg_size.y)
 		svg_size *= multiplier
 		var font := ThemeUtils.main_font
-		
 		preview_texture = DPITexture.create_from_string(State.stable_export_markup, multiplier)
 		dimensions_text = "%d×%d" % [preview_texture.get_width(), preview_texture.get_height()]
+		dimensions_label_width = font.get_string_size(dimensions_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		
 		var precision := 0
 		if multiplier < 1:
 			precision = 3
@@ -55,7 +56,7 @@ class IconPreviewTileData extends RefCounted:
 		elif multiplier < 100:
 			precision = 1
 		additional_text = " (%sx)" % Utils.num_simple(multiplier, precision)
-		dimensions_label_width = font.get_string_size(dimensions_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		
 		var additional_text_width := font.get_string_size(additional_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 		var full_text_width := dimensions_label_width + additional_text_width
 		var preview_size := svg_size if bigger_dimension <= MAX_ICON_PREVIEW_SIZE else svg_size * MAX_ICON_PREVIEW_SIZE / maxf(svg_size.x, svg_size.y)
@@ -74,7 +75,7 @@ class IconPreviewTileData extends RefCounted:
 		additional_label_pos = dimensions_label_pos + Vector2(dimensions_label_width, 0)
 		action_button_rect = Rect2(Vector2(additional_label_pos.x + (additional_text_width - ACTION_BUTTON_SIZE) / 2, additional_label_pos.y + 2),
 				Vector2(ACTION_BUTTON_SIZE, ACTION_BUTTON_SIZE))
-		
+
 
 var tiles: Array[IconPreviewTileData] = []
 var hovered_tile_index := -1
@@ -155,6 +156,11 @@ func sync_tiles() -> void:
 	icon_preview_tiles.queue_redraw()
 	sync_tile_positions()
 	_sync_texture()
+	
+	if selected_tile_index >= 0 and State.root_element.width > 0 and State.root_element.height > 0:
+		preview_top_panel.show()
+	elif State.root_element.width <= 0 or State.root_element.height <= 0:
+		preview_top_panel.hide()
 
 # Reflow tiles into centered rows whenever the panel resizes or the tile set changes.
 func sync_tile_positions() -> void:
@@ -264,9 +270,9 @@ func _select_tile(tile_index: int) -> void:
 	
 	if tile_index < 0:
 		icon_preview_tiles.buttons.clear()
-		preview_top_panel.visible = false
+		preview_top_panel.hide()
 		return
-	preview_top_panel.visible = true
+	preview_top_panel.show()
 	
 	_sync_texture()
 	_sync_buttons()
