@@ -161,30 +161,40 @@ func _input(event: InputEvent) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("evaluate"):
-		var numstring_evaluation := ParserNumeric.evaluate(get_selected_text() if has_selection() else text)
-		if not is_nan(numstring_evaluation):
-			if has_selection():
-				var selection_start_line := get_selection_from_line()
-				var selection_start_column := get_selection_from_column()
-				var selection_end_column := get_selection_to_column()
-				var caret_column_was_at_start := (selection_start_column == get_selection_origin_column() and selection_start_line == get_selection_origin_line())
-				
-				var result := Utils.num_simple(numstring_evaluation, Utils.MAX_NUMERIC_PRECISION)
-				var new_selection_end := selection_start_column + result.length()
-				
-				var line_text := get_line(selection_start_line)
-				begin_complex_operation()
-				delete_selection()
-				set_line(selection_start_line, line_text.left(selection_start_column) + result + line_text.right(-selection_end_column))
-				end_complex_operation()
-				if caret_column_was_at_start:
-					select(selection_start_line, selection_start_column, selection_start_line, new_selection_end)
-				else:
-					select(selection_start_line, new_selection_end, selection_start_line, selection_start_column)
-			else:
-				text = Utils.num_simple(numstring_evaluation, Utils.MAX_NUMERIC_PRECISION)
+		if not has_selection():
+			var numstring_evaluation := ParserNumeric.evaluate(text)
+			if not is_nan(numstring_evaluation):
+				text = Utils.num_simple(ParserNumeric.evaluate(text), Utils.MAX_NUMERIC_PRECISION)
 				set_caret_line(0)
 				set_caret_column(get_line(0).length())
+		else:
+			begin_complex_operation()
+			begin_multicaret_edit()
+			for i in get_caret_count():
+				if multicaret_edit_ignore_caret(i) or not has_selection(i):
+					continue
+				
+				var numstring_selection := ParserNumeric.evaluate(get_selected_text(i))
+				if is_nan(numstring_selection):
+					continue
+				
+				var start_line := get_selection_from_line(i)
+				var start_column := get_selection_from_column(i)
+				var caret_column_was_at_start := (start_column == get_selection_origin_column(i) and start_line == get_selection_origin_line(i))
+				
+				var result := Utils.num_simple(numstring_selection, Utils.MAX_NUMERIC_PRECISION)
+				insert_text_at_caret(result, i)
+				
+				var result_end_line := get_caret_line(i)
+				var result_end_column := get_caret_column(i)
+				
+				if caret_column_was_at_start:
+					select(start_line, start_column, result_end_line, result_end_column, i)
+				else:
+					select(result_end_line, result_end_column, start_line, start_column, i)
+			
+			end_multicaret_edit()
+			end_complex_operation()
 		accept_event()
 		return
 	
