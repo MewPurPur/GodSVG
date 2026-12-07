@@ -155,12 +155,15 @@ func sync_to_new_value_and_selection() -> void:
 					break
 			
 			set_focused(State.inner_selections[0], true)
+			
+			var hide_focus := not get_viewport().gui_get_focus_owner().has_focus(true)
 			if State.inner_selections[0] != focused_index or is_action_button_focused:
-				real_strips[focused_index].action_button.grab_focus(not get_viewport().gui_get_focus_owner().has_focus(true))
+				real_strips[focused_index].action_button.grab_focus(hide_focus)
 			elif is_relativity_button_focused:
-				real_strips[focused_index].relativity_button.grab_focus(not get_viewport().gui_get_focus_owner().has_focus(true))
+				real_strips[focused_index].relativity_button.grab_focus(hide_focus)
 			elif field_focused_index != -1:
-				real_strips[focused_index].fields[field_focused_index].grab_focus(not get_viewport().gui_get_focus_owner().has_focus(true))
+				real_strips[focused_index].fields[field_focused_index].grab_focus(hide_focus)
+	
 	elif line_edit.has_focus() or 0 in real_strips:
 		set_focused(-1, true)  # Clear the first strip if LineEdit is unfocused, or rebuild it as it may have changed.
 	
