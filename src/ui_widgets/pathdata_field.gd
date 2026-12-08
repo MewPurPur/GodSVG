@@ -110,8 +110,8 @@ func setup_font(new_text: String) -> void:
 var last_synced_value := " "  # Invalid initial string.
 
 func sync() -> void:
-	var new_value := element.get_attribute_value(attribute_name)
-	line_edit.text = new_value.replace("\n", "")
+	var new_value := element.get_attribute_value(attribute_name).replace("\n", "")
+	line_edit.text = new_value
 	setup_font_with_current_text()
 	if last_synced_value == new_value:
 		return
@@ -144,25 +144,28 @@ func sync_to_new_value_and_selection() -> void:
 			set_focused(-1, true)
 		else:
 			# Gather the old focus.
-			var focused_strip := real_strips[focused_index]
-			var is_relativity_button_focused := focused_strip.relativity_button.has_focus()
-			var is_action_button_focused := focused_strip.action_button.has_focus() or focused_strip.action_button in HandlerGUI.suppressed_focused_controls
+			var old_focused_strip := real_strips[focused_index]
+			var is_relativity_button_focused := old_focused_strip.relativity_button.has_focus()
+			var is_action_button_focused := old_focused_strip.action_button.has_focus() or\
+					old_focused_strip.action_button in HandlerGUI.suppressed_focused_controls
 			var field_focused_index := -1
-			for i in focused_strip.fields.size():
-				var field := focused_strip.fields[i]
+			for i in old_focused_strip.fields.size():
+				var field := old_focused_strip.fields[i]
 				if field.has_focus():
 					field_focused_index = i
 					break
 			
+			var old_focused_index := focused_index
 			set_focused(State.inner_selections[0], true)
 			
+			var new_focused_strip := real_strips[focused_index]
 			var hide_focus := not get_viewport().gui_get_focus_owner().has_focus(true)
-			if State.inner_selections[0] != focused_index or is_action_button_focused:
-				real_strips[focused_index].action_button.grab_focus(hide_focus)
-			elif is_relativity_button_focused:
-				real_strips[focused_index].relativity_button.grab_focus(hide_focus)
-			elif field_focused_index != -1:
-				real_strips[focused_index].fields[field_focused_index].grab_focus(hide_focus)
+			if is_relativity_button_focused:
+				new_focused_strip.relativity_button.grab_focus(hide_focus)
+			elif State.inner_selections[0] == old_focused_index:
+				new_focused_strip.fields[field_focused_index].grab_focus(hide_focus)
+			elif is_action_button_focused or not field_focused_index == -1:
+				new_focused_strip.action_button.grab_focus(hide_focus)
 	
 	elif line_edit.has_focus() or 0 in real_strips:
 		set_focused(-1, true)  # Clear the first strip if LineEdit is unfocused, or rebuild it as it may have changed.
@@ -250,9 +253,6 @@ func _on_commands_gui_input(event: InputEvent) -> void:
 					State.shift_select(element.xid, cmd_idx)
 				else:
 					State.normal_select(element.xid, cmd_idx)
-			elif event.is_released() and not event.shift_pressed and not event.is_command_or_control_pressed() and\
-			not event.double_click and State.inner_selections.size() > 1 and cmd_idx in State.inner_selections:
-				State.normal_select(element.xid, cmd_idx)
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
 			if State.semi_selected_xid != element.xid or not cmd_idx in State.inner_selections:
 				State.normal_select(element.xid, cmd_idx)
@@ -434,6 +434,10 @@ func check_if_strip_still_focused(index: int) -> void:
 			return
 	set_focused(-1)
 
+func _on_focus_at_index(index: int) -> void:
+	if not index in State.inner_selections:
+		State.normal_select(element.xid, index)
+
 
 func setup_path_command_controls(index: int) -> Strip:
 	var cmd: PathCommand = element.get_attribute(attribute_name).get_command(index)
@@ -515,8 +519,10 @@ func setup_path_command_controls(index: int) -> Strip:
 			field.set_value(get_presented_num(cmd, property_name))
 			field.tooltip_text = property_name
 			field.value_changed.connect(update_parameter.bind(property_name, index))
+			field.focus_entered.connect(_on_focus_at_index.bind(index))
 			field.focus_entered.connect(set_focused.bind(index))
 			field.focus_exited.connect(check_if_strip_still_focused.bind(index), CONNECT_DEFERRED)
+			field.visible_focus_changed.connect(_on_focus_at_index.bind(index))
 			strip.add_child(field)
 			field.position.y = 2
 		fields[0].position.x = 25

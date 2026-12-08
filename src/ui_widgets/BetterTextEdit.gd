@@ -199,6 +199,8 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	
 	if ShortcutUtils.is_action_pressed(event, "select_all"):
+		if not has_focus(true):
+			grab_focus()
 		accept_event()
 		select_all()
 		return

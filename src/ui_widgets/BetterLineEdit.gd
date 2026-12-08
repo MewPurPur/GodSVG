@@ -147,8 +147,13 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 		return
 	
-	if event.is_action_pressed("select_all"):
+	if event.is_action_pressed("select_all", true, true):
+		accept_event()
+		if event.is_echo() or not has_focus(true):
+			return
 		menu_option(MENU_SELECT_ALL)
+		return
+	elif event.is_action_released("select_all", true):
 		accept_event()
 		return
 	

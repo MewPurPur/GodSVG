@@ -143,20 +143,24 @@ func sync_to_new_value_and_selection() -> void:
 			set_focused(-1, true)
 		else:
 			# Gather the old focus.
-			var focused_strip := real_strips[focused_index]
-			var is_field_x_focused := focused_strip.field_x.has_focus()
-			var is_field_y_focused := focused_strip.field_y.has_focus()
-			var is_action_button_focused := focused_strip.action_button.has_focus() or focused_strip.action_button in HandlerGUI.suppressed_focused_controls
+			var old_focused_strip := real_strips[focused_index]
+			var is_field_x_focused := old_focused_strip.field_x.has_focus()
+			var is_field_y_focused := old_focused_strip.field_y.has_focus()
+			var is_action_button_focused := old_focused_strip.action_button.has_focus() or\
+					old_focused_strip.action_button in HandlerGUI.suppressed_focused_controls
 			
+			var old_focused_index := focused_index
 			set_focused(State.inner_selections[0], true)
 			
+			var new_focused_strip := real_strips[focused_index]
 			var hide_focus := not get_viewport().gui_get_focus_owner().has_focus(true)
-			if State.inner_selections[0] != focused_index or is_action_button_focused:
-				real_strips[focused_index].action_button.grab_focus(hide_focus)
-			elif is_field_x_focused:
-				real_strips[focused_index].field_x.grab_focus(hide_focus)
-			elif is_field_y_focused:
-				real_strips[focused_index].field_y.grab_focus(hide_focus)
+			if State.inner_selections[0] == old_focused_index and is_field_x_focused:
+				new_focused_strip.field_x.grab_focus(hide_focus)
+			elif State.inner_selections[0] == old_focused_index and is_field_y_focused:
+				new_focused_strip.field_y.grab_focus(hide_focus)
+			elif is_action_button_focused:
+				new_focused_strip.action_button.grab_focus(hide_focus)
+			
 	elif line_edit.has_focus() or 0 in real_strips:
 		set_focused(-1, true)  # Clear the first strip if LineEdit is unfocused, or rebuild it as it may have changed.
 	
@@ -226,9 +230,6 @@ func _on_points_gui_input(event: InputEvent) -> void:
 					State.shift_select(element.xid, point_idx)
 				else:
 					State.normal_select(element.xid, point_idx)
-			elif event.is_released() and not event.shift_pressed and not event.is_command_or_control_pressed() and\
-			not event.double_click and State.inner_selections.size() > 1 and point_idx in State.inner_selections:
-				State.normal_select(element.xid, point_idx)
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
 			if State.semi_selected_xid != element.xid or not point_idx in State.inner_selections:
 				State.normal_select(element.xid, point_idx)
@@ -338,16 +339,20 @@ func check_if_strip_still_focused(index: int) -> void:
 		return
 	set_focused(-1)
 
+func _on_focus_at_index(index: int) -> void:
+	if not index in State.inner_selections:
+		State.normal_select(element.xid, index)
 
-func setup_point_controls(idx: int) -> Strip:
-	if idx < 0:
+
+func setup_point_controls(index: int) -> Strip:
+	if index < 0:
 		return null
 	
-	var point_x := element.get_attribute_list(attribute_name)[idx * 2]
-	var point_y := element.get_attribute_list(attribute_name)[idx * 2 + 1]
+	var point_x := element.get_attribute_list(attribute_name)[index * 2]
+	var point_y := element.get_attribute_list(attribute_name)[index * 2 + 1]
 	
 	var strip := Strip.new()
-	strip.position.y = idx * STRIP_HEIGHT
+	strip.position.y = index * STRIP_HEIGHT
 	strip.size = Vector2(points_container.size.x, STRIP_HEIGHT)
 	strip.mouse_filter = Control.MOUSE_FILTER_PASS
 	points_container.add_child(strip)
@@ -355,9 +360,11 @@ func setup_point_controls(idx: int) -> Strip:
 	var field_x := MiniNumberFieldScene.instantiate()
 	field_x.set_value(point_x)
 	field_x.tooltip_text = "x"
-	field_x.value_changed.connect(update_list.bind(idx * 2))
-	field_x.focus_entered.connect(set_focused.bind(idx))
-	field_x.focus_exited.connect(check_if_strip_still_focused.bind(idx), CONNECT_DEFERRED)
+	field_x.value_changed.connect(update_list.bind(index * 2))
+	field_x.focus_entered.connect(set_focused.bind(index))
+	field_x.focus_entered.connect(_on_focus_at_index.bind(index))
+	field_x.focus_exited.connect(check_if_strip_still_focused.bind(index), CONNECT_DEFERRED)
+	field_x.visible_focus_changed.connect(_on_focus_at_index.bind(index))
 	strip.field_x = field_x
 	strip.add_child(field_x)
 	field_x.position = Vector2(4, 2)
@@ -365,9 +372,11 @@ func setup_point_controls(idx: int) -> Strip:
 	var field_y := MiniNumberFieldScene.instantiate()
 	field_y.set_value(point_y)
 	field_y.tooltip_text = "y"
-	field_y.value_changed.connect(update_list.bind(idx * 2 + 1))
-	field_y.focus_entered.connect(set_focused.bind(idx))
-	field_y.focus_exited.connect(check_if_strip_still_focused.bind(idx), CONNECT_DEFERRED)
+	field_y.value_changed.connect(update_list.bind(index * 2 + 1))
+	field_y.focus_entered.connect(set_focused.bind(index))
+	field_y.focus_entered.connect(_on_focus_at_index.bind(index))
+	field_y.focus_exited.connect(check_if_strip_still_focused.bind(index), CONNECT_DEFERRED)
+	field_y.visible_focus_changed.connect(_on_focus_at_index.bind(index))
 	strip.field_y = field_y
 	strip.add_child(field_y)
 	field_y.position = Vector2(52, 2)
@@ -382,8 +391,8 @@ func setup_point_controls(idx: int) -> Strip:
 	strip.add_child(action_button)
 	action_button.pressed.connect(_on_action_button_pressed.bind(action_button))
 	action_button.gui_input.connect(_eat_double_clicks.bind(action_button))
-	action_button.focus_entered.connect(set_focused.bind(idx))
-	action_button.focus_exited.connect(check_if_strip_still_focused.bind(idx), CONNECT_DEFERRED)
+	action_button.focus_entered.connect(set_focused.bind(index))
+	action_button.focus_exited.connect(check_if_strip_still_focused.bind(index), CONNECT_DEFERRED)
 	action_button.position = Vector2(points_container.size.x - 21, 2)
 	action_button.size = Vector2(STRIP_HEIGHT - 4, STRIP_HEIGHT - 4)
 	return strip
