@@ -147,7 +147,7 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 		return
 	
-	if event.is_action_pressed("select_all", true, true):
+	if ShortcutUtils.is_action_pressed(event, "select_all", true):
 		accept_event()
 		if event.is_echo() or not has_focus(true):
 			return
@@ -157,7 +157,7 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 		return
 	
-	if event.is_action_pressed("ui_cancel"):
+	if ShortcutUtils.is_action_pressed(event, "ui_cancel"):
 		if is_editing() or (not editable and has_focus(true)):
 			accept_event()
 			correct_unedit()
