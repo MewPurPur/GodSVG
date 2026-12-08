@@ -238,9 +238,19 @@ func _gui_input(event: InputEvent) -> void:
 			var is_text_empty := text.is_empty()
 			
 			if editable:
-				var text_to_evaluate := get_selected_text() if has_selection() else text
-				var selection_evaluation := ParserNumeric.evaluate(text_to_evaluate)
-				if not is_nan(selection_evaluation) and Utils.num_simple(selection_evaluation, Utils.MAX_NUMERIC_PRECISION) != text_to_evaluate:
+				var has_evaluatable_text := false
+				if not has_selection():
+					var selection_evaluation := ParserNumeric.evaluate(text)
+					if not is_nan(selection_evaluation) and Utils.num_simple(selection_evaluation, Utils.MAX_NUMERIC_PRECISION) != text:
+						has_evaluatable_text = true
+				for i in get_caret_count():
+					if has_selection(i):
+						var selected_text := get_selected_text(i)
+						var selection_evaluation := ParserNumeric.evaluate(selected_text)
+						if not is_nan(selection_evaluation) and Utils.num_simple(selection_evaluation, Utils.MAX_NUMERIC_PRECISION) != selected_text:
+							has_evaluatable_text = true
+				
+				if has_evaluatable_text:
 					btn_arr.append(ContextButton.create_from_action("evaluate"))
 				
 				if not btn_arr.is_empty():
