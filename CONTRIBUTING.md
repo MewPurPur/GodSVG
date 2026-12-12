@@ -25,6 +25,8 @@ Look through the list of issues to see if your contribution would resolve any of
 
 After submitting your pull request, I (MewPurPur) will review your changes and may provide feedback or request modifications. Be responsive to any comments or suggestions. Once your pull request is approved, it will be merged. Afterward, you can delete its branch from your fork.
 
+**AI may only be used for 1-to-1 translations; nothing that ends up in the codebase should be AI-generated.**
+
 ## Translation
 
 Editing translations is explained [here](translations/README.md)
