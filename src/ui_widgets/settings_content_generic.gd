@@ -6,6 +6,8 @@ const CollapseableDescriptionScene = preload("res://src/ui_widgets/collapseable_
 const SettingFrameScene = preload("res://src/ui_widgets/setting_frame.tscn")
 const ProfileFrameScene = preload("res://src/ui_widgets/profile_frame.tscn")
 
+const CLARIFICATION_META = "clarification_short_text"
+
 var frames: Dictionary[String, Control] = {}
 var button_group: ButtonGroup
 
@@ -23,6 +25,11 @@ var current_setup_container: VBoxContainer
 
 var setting_container: VBoxContainer
 var previews: Dictionary[String, RefCounted] = {}
+
+# Short texts of clarification descriptions the user has expanded, so that a
+# content rebuild (setting change, undo/redo, language change) does not
+# collapse them again.
+var expanded_clarification_short_texts: Dictionary[String, bool] = {}
 
 var current_previewed_setting := ""
 signal preview_changed(node: Control)
@@ -140,11 +147,13 @@ func setup(setup_resources: Array[ConfigResource], new_setup_method: Callable) -
 
 
 func setup_content() -> void:
+	_record_expanded_clarifications()
 	for child in setting_container.get_children():
 		setting_container.remove_child(child)
 		child.queue_free()
 	current_setup_container = setting_container
 	setup_method.call()
+	_restore_expanded_clarifications()
 	HandlerGUI.throw_mouse_motion_event()
 
 func _on_undo_redo_version_changed() -> void:
@@ -788,8 +797,23 @@ func setup_other_content() -> void:
 
 func add_clarification_text(full_text: String, short_text: String) -> void:
 	var clarification := CollapseableDescriptionScene.instantiate()
+	clarification.set_meta(CLARIFICATION_META, short_text)
 	current_setup_container.add_child(clarification)
 	clarification.setup(full_text, short_text)
+
+func _record_expanded_clarifications() -> void:
+	for node in setting_container.find_children("*", "Control", true, false):
+		if node.has_meta(CLARIFICATION_META):
+			var short_text := String(node.get_meta(CLARIFICATION_META))
+			expanded_clarification_short_texts[short_text] = not node.get("collapsed")
+
+func _restore_expanded_clarifications() -> void:
+	for node in setting_container.find_children("*", "Control", true, false):
+		if node.has_meta(CLARIFICATION_META):
+			var short_text := String(node.get_meta(CLARIFICATION_META))
+			if expanded_clarification_short_texts.get(short_text, false) and node.get("collapsed"):
+				node.set("collapsed", false)
+				node.call("update_text")
 
 func add_section(section_name: String) -> void:
 	var vbox := VBoxContainer.new()
