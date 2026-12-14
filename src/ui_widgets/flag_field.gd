@@ -41,6 +41,10 @@ func _on_mouse_exited() -> void:
 	hovered = false
 	queue_redraw()
 
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed():
+		accept_event()
+
 func _draw() -> void:
 	if hovered:
 		var hover_stylebox := StyleBoxFlat.new()

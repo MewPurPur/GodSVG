@@ -522,7 +522,8 @@ func setup_path_command_controls(index: int) -> Strip:
 			field.focus_entered.connect(_on_focus_at_index.bind(index))
 			field.focus_entered.connect(set_focused.bind(index))
 			field.focus_exited.connect(check_if_strip_still_focused.bind(index), CONNECT_DEFERRED)
-			field.visible_focus_changed.connect(_on_focus_at_index.bind(index))
+			if field.has_signal("visible_focus_changed"):
+				field.visible_focus_changed.connect(_on_focus_at_index.bind(index))
 			strip.add_child(field)
 			field.position.y = 2
 		fields[0].position.x = 25
