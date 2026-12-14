@@ -12,6 +12,7 @@ var button_group: ButtonGroup
 # If there are multiple setup resources, they will be added as tabs.
 var current_setup_resources: Array[ConfigResource]
 var setup_method: Callable
+var initial_setup_method: Callable
 
 var undo_redo: UndoRedoRef
 var scroll_to_callback: Callable
@@ -87,36 +88,8 @@ func _ready() -> void:
 	Configs.language_changed.connect(setup_content)
 	undo_redo.version_changed.connect(_on_undo_redo_version_changed)
 	tree_exiting.connect(undo_redo.version_changed.disconnect.bind(_on_undo_redo_version_changed), CONNECT_ONE_SHOT)
-	if current_setup_resources.size() > 1:
-		var categories := HFlowContainer.new()
-		categories.alignment = FlowContainer.ALIGNMENT_CENTER
-		button_group = ButtonGroup.new()
-		for idx in current_setup_resources.size():
-			var btn := Button.new()
-			btn.toggle_mode = true
-			if idx == 0:
-				btn.button_pressed = true
-			btn.button_group = button_group
-			btn.toggled.connect(
-				func(toggled_on: bool) -> void:
-					if toggled_on:
-						_set_current_setup_resource_index(idx)
-			)
-			btn.toggled.connect(
-				func(toggled_on: bool) -> void:
-					if toggled_on:
-						setup_content()
-			)
-			var update_category_button_text :=\
-				func() -> void:
-					btn.text = Translator.translate("Editor formatter") if idx == 0 else Translator.translate("Export formatter")
-			Configs.language_changed.connect(update_category_button_text)
-			btn.tree_exited.connect(Configs.language_changed.disconnect.bind(update_category_button_text))
-			update_category_button_text.call()
-			btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			btn.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
-			categories.add_child(btn)
-		add_child(categories)
+	if initial_setup_method.is_valid():
+		initial_setup_method.call()
 	setting_container = VBoxContainer.new()
 	setting_container.add_theme_constant_override("separation", 6)
 	add_child(setting_container)
@@ -134,8 +107,9 @@ func _get_current_setup_resource() -> ConfigResource:
 func _set_current_setup_resource_index(new_index: int) -> void:
 	current_setup_resource_index = new_index
 
-func setup(setup_resources: Array[ConfigResource], new_setup_method: Callable) -> void:
+func setup(setup_resources: Array[ConfigResource], new_setup_method: Callable, new_initial_setup_method := Callable()) -> void:
 	setup_method = new_setup_method
+	initial_setup_method = new_initial_setup_method
 	current_setup_resources = setup_resources
 
 
@@ -153,25 +127,64 @@ func _on_undo_redo_version_changed() -> void:
 		setup_content()
 
 
-func setup_formatting_content() -> void:
-	var current_setup_resource: Formatter = _get_current_setup_resource()
-	
+func setup_initial_formatting_content() -> void:
+	var clarification := CollapseableDescriptionScene.instantiate()
 	var additional_text := "\n" + Translator.translate(
 			"Formatters can change the formatting of the SVG's content and attributes. These changes don't affect its structure or the structure of more complex attributes, such as pathdata. Formatters can be configured to make the SVG prettier or more compact.")
 	
-	if current_setup_resource == Configs.savedata.editor_formatter:
-		var short_text := Translator.translate("Determines how SVG attributes and content appear in the GodSVG interface.")
-		add_clarification_text(short_text + additional_text, short_text)
-	elif current_setup_resource == Configs.savedata.export_formatter:
-		var short_text := Translator.translate("Determines how SVG attributes and content are formatted when saving the file.")
-		add_clarification_text(short_text + additional_text, short_text)
+	var update_clarification_text :=\
+		func(idx: int) -> void:
+			clarification.set_description.call_deferred(
+					Translator.translate("Determines how SVG attributes and content appear in the GodSVG interface.") if idx == 0 else\
+					Translator.translate("Determines how SVG attributes and content are formatted when saving the file."), additional_text)
+	update_clarification_text.call(0)
+	Configs.language_changed.connect(func() -> void: update_clarification_text.call(current_setup_resource_index))
+	
+	var categories := HFlowContainer.new()
+	categories.alignment = FlowContainer.ALIGNMENT_CENTER
+	button_group = ButtonGroup.new()
+	for idx in current_setup_resources.size():
+		var btn := Button.new()
+		btn.toggle_mode = true
+		if idx == 0:
+			btn.button_pressed = true
+		btn.button_group = button_group
+		
+		btn.toggled.connect(
+			func(toggled_on: bool) -> void:
+				if toggled_on:
+					_set_current_setup_resource_index(idx)
+					setup_content()
+					update_clarification_text.call(idx)
+		)
+		var update_category_button_text :=\
+			func() -> void:
+				btn.text = Translator.translate("Editor formatter") if idx == 0 else Translator.translate("Export formatter")
+		Configs.language_changed.connect(update_category_button_text)
+		btn.tree_exited.connect(Configs.language_changed.disconnect.bind(update_category_button_text))
+		update_category_button_text.call()
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		btn.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+		categories.add_child(btn)
+	add_child(categories)
+	add_child(clarification)
+
+func setup_initial_optimizer_content() -> void:
+	var clarification := CollapseableDescriptionScene.instantiate()
+	clarification.set_description.call_deferred(
+			Translator.translate("Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action.").format({"optimize": TranslationUtils.get_action_description("optimize")}),
+			Translator.translate("Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."))
+	add_child(clarification)
+
+
+func setup_formatting_content() -> void:
+	var current_setup_resource: Formatter = _get_current_setup_resource()
 	
 	current_setup_setting = "preset"
 	add_profile_picker(Translator.translate("Preset"),
 			current_setup_resource.reset_to_default, Formatter.Preset.size(),
 			Formatter.get_preset_value_text_map(), current_setup_resource.is_everything_default)
-	add_preview(SettingTextPreview.new(Translator.translate(
-			"Determines the default values of the formatter configs.")))
+	add_preview(SettingTextPreview.new(Translator.translate("Determines the default values of the formatter configs.")))
 	
 	add_section("XML")
 	current_setup_setting = "xml_add_trailing_newline"
@@ -416,16 +429,9 @@ func setup_formatting_content() -> void:
 	add_preview(SettingFormatterPreview.new(current_setup_resource, transform_list_remove_unnecessary_params_root_element, true))
 
 func setup_optimizer_content() -> void:
-	var short_text := Translator.translate("Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action.").format(
-			{"optimize": TranslationUtils.get_action_description("optimize")})
-	var additional_text := "\n" + Translator.translate(
-			"Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually.")
-	add_clarification_text(short_text + additional_text, short_text)
-	
-	add_section(Translator.translate("Lossless"))
-	
 	var default_optimizer := Optimizer.new()
 	
+	add_section(Translator.translate("Lossless"))
 	current_setup_setting = "remove_comments"
 	var remove_comments_checkbox := add_checkbox(Translator.translate("Remove comments"), false)
 	var remove_comments_root_element := ElementRoot.new()
@@ -785,11 +791,6 @@ func setup_other_content() -> void:
 
 
 # Setting frame setup
-
-func add_clarification_text(full_text: String, short_text: String) -> void:
-	var clarification := CollapseableDescriptionScene.instantiate()
-	current_setup_container.add_child(clarification)
-	clarification.setup(full_text, short_text)
 
 func add_section(section_name: String) -> void:
 	var vbox := VBoxContainer.new()

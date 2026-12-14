@@ -73,12 +73,13 @@ func get_content(index: TabIndex) -> Control:
 	match index:
 		TabIndex.FORMATTING:
 			current_content = SettingsContentGeneric.instantiate()
-			current_content.setup([Configs.savedata.editor_formatter,
-					Configs.savedata.export_formatter] as Array[ConfigResource], current_content.setup_formatting_content)
+			current_content.setup([Configs.savedata.editor_formatter, Configs.savedata.export_formatter] as Array[ConfigResource],
+					current_content.setup_formatting_content, current_content.setup_initial_formatting_content)
 			current_content.preview_changed.connect(set_preview)
 		TabIndex.OPTIMIZER:
 			current_content = SettingsContentGeneric.instantiate()
-			current_content.setup([Configs.savedata.default_optimizer] as Array[ConfigResource], current_content.setup_optimizer_content)
+			current_content.setup([Configs.savedata.default_optimizer] as Array[ConfigResource],
+					current_content.setup_optimizer_content, current_content.setup_initial_optimizer_content)
 		TabIndex.PALETTES:
 			current_content = SettingsContentPalettes.instantiate()
 		TabIndex.SHORTCUTS:
