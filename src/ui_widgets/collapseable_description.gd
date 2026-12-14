@@ -8,16 +8,16 @@ const expanded_arrow = preload("res://assets/icons/SmallArrowDown.svg")
 
 var collapsed := true
 var short_text := ""
-var full_text := ""
+var additional_text := ""
 
 func _ready() -> void:
 	label.add_theme_color_override("font_color", ThemeUtils.dim_text_color)
 	panel.draw.connect(_on_panel_draw)
 
-func setup(new_full_text: String, new_short_text: String) -> void:
+func set_description(new_short_text: String, new_additional_text: String) -> void:
 	short_text = new_short_text
-	full_text = new_full_text
-	update_text()
+	additional_text = new_additional_text
+	sync()
 
 func _on_panel_draw() -> void:
 	var arrow_texture := collapsed_arrow if collapsed else expanded_arrow
@@ -28,8 +28,8 @@ func _on_panel_draw() -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		collapsed = not collapsed
-		update_text()
+		sync()
 
-func update_text() -> void:
-	label.text = short_text if collapsed else full_text
+func sync() -> void:
+	label.text = short_text if collapsed else short_text + additional_text
 	queue_redraw()
