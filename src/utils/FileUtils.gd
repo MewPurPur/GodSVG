@@ -566,6 +566,9 @@ static func _web_load_files(allowed_extensions: PackedStringArray, completion_ca
 	for i in file_count:
 		var file_name: String = window.godsvgFileNames[i]
 		var file_data: Variant = window.godsvgFileDataArray[i]
+		if not Utils.get_lowercase_extension(file_name) in ["svg", "xml"]:
+			var js_array: JavaScriptObject = file_data
+			file_data = JavaScriptBridge.js_buffer_to_packed_byte_array(js_array)
 		file_names.append(file_name)
 		file_data_array.append(file_data)
 	
@@ -625,8 +628,7 @@ static func _web_on_file_loaded(args: Array, file_index: int) -> void:
 		window.godsvgFileDataArray[file_index] = event.target.result
 	else:
 		# For binary files, convert ArrayBuffer to Uint8Array.
-		var Uint8Array := JavaScriptBridge.get_interface("Uint8Array")
-		window.godsvgFileDataArray[file_index] = Uint8Array.new(event.target.result)
+		window.godsvgFileDataArray[file_index] = JavaScriptBridge.create_object("Uint8Array", event.target.result)
 	
 	# Increment processed counter.
 	window.godsvgFilesProcessed += 1
