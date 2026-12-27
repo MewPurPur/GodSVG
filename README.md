@@ -19,7 +19,7 @@
 - **Real-time code:** As you manipulate elements in the UI, code is instantly generated and can be edited. Generated code is human-readable, since no metadata is added.
 - **Optimized SVGs:** The generated SVG files are small and efficient, and GodSVG provides various options to assist with optimization.
 
-Not familiar with the SVG format? Just to clear a common misunderstanding, GodSVG isn't like a drawing app you can use even if you don't know what pixels are - even though its UI is simple, it is still a low-level editor, you need baseline familiarity with SVG concepts to feel comfortable. Personally, <a href="https://www.freecodecamp.org/news/svg-tutorial-learn-to-code-images/">freeCodeCamp's SVG Tutorial</a> is my favorite I've come across, and you can even follow it along inside GodSVG.
+Not familiar with the SVG format? Just to clear a common misunderstanding, GodSVG is after all a low-level editor, so you need baseline familiarity with SVG concepts to feel comfortable. My favorite tutorial I've come across is <a href="https://www.freecodecamp.org/news/svg-tutorial-learn-to-code-images/">freeCodeCamp's SVG Tutorial</a>, which you can even follow along inside GodSVG (text isn't implemented yet though).
 
 <img width="1040" height="650" alt="image" src="https://github.com/user-attachments/assets/89079b0f-9bbd-4ea8-9931-86a4f1e8cd55" />
 
