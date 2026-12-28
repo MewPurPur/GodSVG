@@ -79,11 +79,11 @@ msgstr "Възстанови"
 msgid "View in Inspector"
 msgstr "Виж в инспектора"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Convert to"
 msgstr "Превърни във"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Insert after"
 msgstr "Вмъкни отпред"
 
@@ -234,11 +234,11 @@ msgstr "Тази група няма елементи."
 msgid "This group has only one element."
 msgstr "Тази група има само един елемент."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Doesn't describe an SVG."
 msgstr "Текстът не описва SVG."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Improper nesting."
 msgstr "Несъвместими тагове."
 
@@ -504,7 +504,7 @@ msgid "Add preview"
 msgstr "Добави гледка"
 
 #: src/ui_parts/previews.gd src/ui_widgets/palette_config.gd
-#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_list_popup.gd
 #: src/utils/TranslationUtils.gd
 msgid "Delete"
 msgstr "Премахни"
@@ -627,6 +627,10 @@ msgstr "Налични са нови версии!"
 msgid "Copy email"
 msgstr "Копирай имейла"
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr "Имейлът е копиран"
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr "Създай"
@@ -671,6 +675,10 @@ msgstr "Обратно към цветното колело"
 #: src/ui_widgets/color_utilities_area.gd
 msgid "Search color"
 msgstr "Търсене на цвят"
+
+#: src/ui_widgets/dasharray_field.gd src/ui_widgets/transform_list_field.gd
+msgid "No transforms"
+msgstr "Няма трансформации"
 
 #: src/ui_widgets/export_properties_jpg.gd
 #: src/ui_widgets/export_properties_raster_lossless.gd
@@ -831,6 +839,14 @@ msgstr "Добави бърз клавиш"
 msgid "Press keys…"
 msgstr "Натисни клавиши…"
 
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgstr "Определя как SVG атрибутите и съдържанието се показват в интерфейса на GodSVG."
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgstr "Определя как SVG атрибутите и съдържанието се форматират когато файлът се запазва."
+
 #. Refers to the formatter used for GodSVG's code editor.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Editor formatter"
@@ -842,16 +858,20 @@ msgid "Export formatter"
 msgstr "Форматировач за експортиране"
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content appear in the GodSVG interface."
-msgstr "Определя как SVG атрибутите и съдържанието се показват в интерфейса на GodSVG."
+msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
+msgstr "Определя настройките на оптимизатора по подразбиране, използвани когато ползваш \"{optimize}\"."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content are formatted when saving the file."
-msgstr "Определя как SVG атрибутите и съдържанието се форматират когато файлът се запазва."
+msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
+msgstr "Оптимизаторите могат да променят структурата на SVG и неговите сложни атрибути, като данни за пътеки. Тези промени намаляват сложността на SVG, обикновено водейки до намаляване на размера на файла, но могат да бъдат деструктивни и да нарушат бъдещото редактиране в сравнение с ръчната оптимизация на SVG."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Preset"
 msgstr "Шаблон"
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines the default values of the formatter configs."
+msgstr "Определя стойностите по подразбиране на настройките на форматировача."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Add trailing newline"
@@ -922,6 +942,10 @@ msgid "Remove spacing after flags"
 msgstr "Премахни паузите след флаговете"
 
 #: src/ui_widgets/settings_content_generic.gd
+msgid "Add newline between commands"
+msgstr "Добави нов ред между команди"
+
+#: src/ui_widgets/settings_content_generic.gd
 msgid "Remove consecutive commands"
 msgstr "Премахни последователните команди"
 
@@ -932,10 +956,6 @@ msgstr "Поредици от трансформации"
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove unnecessary parameters"
 msgstr "Премахни ненужните параметри"
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
-msgstr "Определя настройките на оптимизатора по подразбиране, използвани когато ползваш \"{optimize}\"."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove comments"
@@ -1064,7 +1084,7 @@ msgstr "Правоъгълник за селекцията"
 msgid "Speed"
 msgstr "Скорост"
 
-#. Refers to the selection rectangle's animated dashed stroke.
+#. Refers to the dashes of a dashed stroke.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Dash length"
 msgstr "Дължина на чертичките"
@@ -1197,16 +1217,8 @@ msgid "Formatters can change the formatting of the SVG's content and attributes.
 msgstr "Форматировачите могат да променят форматирането на съдържанието и атрибутите на SVG. Тези промени не засягат неговата структура или структурата на по-сложните атрибути, като данни за пътеки. Форматировачите могат да бъдат конфигурирани да направят SVG по-красив или по-компактен."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the default values of the formatter configs."
-msgstr "Определя стойностите по подразбиране на настройките на форматировача."
-
-#: src/ui_widgets/settings_content_generic.gd
 msgid "When enabled, uses spaces instead of a single tab for indentation."
 msgstr "Когато е активирано, използва интервали за отстъп вместо един табулатор."
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
-msgstr "Оптимизаторите могат да променят структурата на SVG и неговите сложни атрибути, като данни за пътеки. Тези промени намаляват сложността на SVG, обикновено водейки до намаляване на размера на файла, но могат да бъдат деструктивни и да нарушат бъдещото редактиране в сравнение с ръчната оптимизация на SVG."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Convert shapes into ones that can be defined identically, but have a shorter representation, if possible."
@@ -1280,19 +1292,15 @@ msgstr "Импортирай XML"
 msgid "Paste XML"
 msgstr "Постави XML"
 
-#: src/ui_widgets/transform_field.gd
-msgid "No transforms"
-msgstr "Няма трансформации"
-
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Apply the matrix"
 msgstr "Приложи матрицата"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Insert before"
 msgstr "Вмъкни отзад"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "New transform"
 msgstr "Нова трансформация"
 

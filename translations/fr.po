@@ -79,11 +79,11 @@ msgstr "Restaurer"
 msgid "View in Inspector"
 msgstr "Voir dans l’inspecteur"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Convert to"
 msgstr "Convertir en"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Insert after"
 msgstr "Insérer après"
 
@@ -218,7 +218,7 @@ msgstr "Ce dégradé est une couleur solide."
 msgid "Attribute \"{attribute_name}\" has invalid value \"{attribute_value}\"."
 msgstr "L’attribut « {attribute_name} » a la valeur invalide « {attribute_value} »."
 
-#: src/data_classes/ElementCircle.gd src/data_classes/ElementEllipse.gdy
+#: src/data_classes/ElementCircle.gd src/data_classes/ElementEllipse.gd
 msgid "Attribute \"{attribute_name}\" has value \"{attribute_value}\" and will not render."
 msgstr "L’attribut « attribute_name » a la valeur « attribute_value » et n’est pas visualisable."
 
@@ -234,11 +234,11 @@ msgstr "Ce groupe n’a aucun élément."
 msgid "This group has only one element."
 msgstr "Ce groupe n’a qu’un seul élément."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Doesn't describe an SVG."
 msgstr "Ne décrit pas un SVG."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Improper nesting."
 msgstr "Formatage incorrect."
 
@@ -504,7 +504,7 @@ msgid "Add preview"
 msgstr "Ajouter un aperçu"
 
 #: src/ui_parts/previews.gd src/ui_widgets/palette_config.gd
-#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_list_popup.gd
 #: src/utils/TranslationUtils.gd
 msgid "Delete"
 msgstr "Supprimer"
@@ -627,6 +627,10 @@ msgstr "De nouvelles versions sont disponibles !"
 msgid "Copy email"
 msgstr "Copier l’adresse e-mail"
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr ""
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr "Créer"
@@ -671,6 +675,10 @@ msgstr "Retour au selectionneur de couleur"
 #: src/ui_widgets/color_utilities_area.gd
 msgid "Search color"
 msgstr "Rechercher la couleur"
+
+#: src/ui_widgets/dasharray_field.gd src/ui_widgets/transform_list_field.gd
+msgid "No transforms"
+msgstr "Aucune transformation"
 
 #: src/ui_widgets/export_properties_jpg.gd
 #: src/ui_widgets/export_properties_raster_lossless.gd
@@ -831,6 +839,14 @@ msgstr "Ajouter un raccourci"
 msgid "Press keys…"
 msgstr "Saisissez un raccourci…"
 
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgstr "Détermine comment les attributs et le contenu SVG apparaissent dans l'interface de GodSVG."
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgstr "Détermine comment les attributs et le contenu SVG sont formatés lors de l'enregistrement du ficher."
+
 #. Refers to the formatter used for GodSVG's code editor.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Editor formatter"
@@ -842,16 +858,20 @@ msgid "Export formatter"
 msgstr "Formatage des fichiers exportés"
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content appear in the GodSVG interface."
-msgstr "Détermine comment les attributs et le contenu SVG apparaissent dans l'interface de GodSVG."
+msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
+msgstr "Détermine les paramètres de l’optimisateur par défaut lors d’un usage manuel de l’action « {optimize} »."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content are formatted when saving the file."
-msgstr "Détermine comment les attributs et le contenu SVG sont formatés lors de l'enregistrement du ficher."
+msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
+msgstr "Les optimisateurs peuvent changer la structure du SVG et ses attributs complexes, telles que les données de chemin. Ces changements réduisent la compléxité du SVG, généralement en réduisant la taille du fichier, mais avec la possibilité d’être irrévocables et de refréner les modifications ultérieures, par rapport à l’optimisation manuelle du SVG."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Preset"
 msgstr "Préréglage"
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines the default values of the formatter configs."
+msgstr "Détermine les valeurs par défaut de la configuration du formateur."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Add trailing newline"
@@ -922,6 +942,10 @@ msgid "Remove spacing after flags"
 msgstr "Retirer l'espacement après les marqueurs"
 
 #: src/ui_widgets/settings_content_generic.gd
+msgid "Add newline between commands"
+msgstr ""
+
+#: src/ui_widgets/settings_content_generic.gd
 msgid "Remove consecutive commands"
 msgstr "Retirer les commandes en double"
 
@@ -932,10 +956,6 @@ msgstr "Transformer les listes"
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove unnecessary parameters"
 msgstr "Retirer les paramètres inutiles"
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
-msgstr "Détermine les paramètres de l’optimisateur par défaut lors d’un usage manuel de l’action « {optimize} »."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove comments"
@@ -1064,7 +1084,7 @@ msgstr "Rectangle de sélection"
 msgid "Speed"
 msgstr "Vitesse"
 
-#. Refers to the selection rectangle's animated dashed stroke.
+#. Refers to the dashes of a dashed stroke.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Dash length"
 msgstr "Longueur de trait"
@@ -1197,16 +1217,8 @@ msgid "Formatters can change the formatting of the SVG's content and attributes.
 msgstr "Les formateurs peuvent changer le formatage du contenu et des attributs du SVG. Ces changements n’affectent pas sa structure ou la structure des attributs plus complexes, tels que les données de chemin. Les formateurs peuvent être configurés pour rendre le SVG plus élégant ou compact."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the default values of the formatter configs."
-msgstr "Détermine les valeurs par défaut de la configuration du formateur."
-
-#: src/ui_widgets/settings_content_generic.gd
 msgid "When enabled, uses spaces instead of a single tab for indentation."
 msgstr "Si activé, utilise plusieurs espaces plutôt qu’une unique tabulation pour indenter."
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
-msgstr "Les optimisateurs peuvent changer la structure du SVG et ses attributs complexes, telles que les données de chemin. Ces changements réduisent la compléxité du SVG, généralement en réduisant la taille du fichier, mais avec la possibilité d’être irrévocables et de refréner les modifications ultérieures, par rapport à l’optimisation manuelle du SVG."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Convert shapes into ones that can be defined identically, but have a shorter representation, if possible."
@@ -1280,19 +1292,15 @@ msgstr "Importer un fichier XML"
 msgid "Paste XML"
 msgstr "Coller du XML"
 
-#: src/ui_widgets/transform_field.gd
-msgid "No transforms"
-msgstr "Aucune transformation"
-
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Apply the matrix"
 msgstr "Appliquer la matrice"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Insert before"
 msgstr "Insérer avant"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "New transform"
 msgstr "Nouvelle transformation"
 

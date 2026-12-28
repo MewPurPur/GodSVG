@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/Sort.svg-c2b9db5f8b99d313d1a6de8fbe4c8d01.dpi
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

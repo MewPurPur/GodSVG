@@ -80,12 +80,12 @@ msgstr "Herstel"
 msgid "View in Inspector"
 msgstr "Bekijk in Inspecteur"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 #, fuzzy
 msgid "Convert to"
 msgstr "Omzetten Naar"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 #, fuzzy
 msgid "Insert after"
 msgstr "Erna Invoegen"
@@ -241,11 +241,11 @@ msgstr "Deze groep bevat geen elementen."
 msgid "This group has only one element."
 msgstr "Deze groep bevat maar één element."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Doesn't describe an SVG."
 msgstr "Beschrijft geen SVG."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Improper nesting."
 msgstr "Onjuiste nesting."
 
@@ -515,7 +515,7 @@ msgid "Add preview"
 msgstr "Voeg nieuwe kleur toe"
 
 #: src/ui_parts/previews.gd src/ui_widgets/palette_config.gd
-#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_list_popup.gd
 #: src/utils/TranslationUtils.gd
 msgid "Delete"
 msgstr "Verwijderen"
@@ -641,6 +641,10 @@ msgstr "Nieuwe versies beschikbaar!"
 msgid "Copy email"
 msgstr "E-mail kopiëren"
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr ""
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr "Creëren"
@@ -689,6 +693,10 @@ msgstr "Kleurenplukker"
 #: src/ui_widgets/color_utilities_area.gd
 msgid "Search color"
 msgstr "Zoekkleur"
+
+#: src/ui_widgets/dasharray_field.gd src/ui_widgets/transform_list_field.gd
+msgid "No transforms"
+msgstr "Geen transformaties"
 
 #: src/ui_widgets/export_properties_jpg.gd
 #: src/ui_widgets/export_properties_raster_lossless.gd
@@ -855,6 +863,16 @@ msgstr "Snelkoppeling toevoegen"
 msgid "Press keys…"
 msgstr "Druk op toetsen…"
 
+#: src/ui_widgets/settings_content_generic.gd
+#, fuzzy
+msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgstr "Bepaalt de maat-factor van de interface."
+
+#: src/ui_widgets/settings_content_generic.gd
+#, fuzzy
+msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgstr "Bepaalt de maat-factor van de interface."
+
 #. Refers to the formatter used for GodSVG's code editor.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Editor formatter"
@@ -866,18 +884,20 @@ msgid "Export formatter"
 msgstr "Exportformatter"
 
 #: src/ui_widgets/settings_content_generic.gd
-#, fuzzy
-msgid "Determines how SVG attributes and content appear in the GodSVG interface."
-msgstr "Bepaalt de maat-factor van de interface."
+msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
+msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
-#, fuzzy
-msgid "Determines how SVG attributes and content are formatted when saving the file."
-msgstr "Bepaalt de maat-factor van de interface."
+msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
+msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Preset"
 msgstr "Voorinstelling"
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines the default values of the formatter configs."
+msgstr "Bepaalt de standaard waarde van de formatter-configuraties."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Add trailing newline"
@@ -949,6 +969,10 @@ msgid "Remove spacing after flags"
 msgstr "Verwijder afstand na vlaggen"
 
 #: src/ui_widgets/settings_content_generic.gd
+msgid "Add newline between commands"
+msgstr ""
+
+#: src/ui_widgets/settings_content_generic.gd
 msgid "Remove consecutive commands"
 msgstr "Verwijder opeenvolgende opdrachten"
 
@@ -959,10 +983,6 @@ msgstr "Transformeer lijsten"
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove unnecessary parameters"
 msgstr "Verwijder onnodige parameters"
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
-msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
 #, fuzzy
@@ -1095,7 +1115,7 @@ msgstr "Selectie-vierkant"
 msgid "Speed"
 msgstr "Snelheid"
 
-#. Refers to the selection rectangle's animated dashed stroke.
+#. Refers to the dashes of a dashed stroke.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Dash length"
 msgstr "Stippelijn lengte"
@@ -1231,16 +1251,8 @@ msgid "Formatters can change the formatting of the SVG's content and attributes.
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the default values of the formatter configs."
-msgstr "Bepaalt de standaard waarde van de formatter-configuraties."
-
-#: src/ui_widgets/settings_content_generic.gd
 msgid "When enabled, uses spaces instead of a single tab for indentation."
 msgstr "Wanneer ingeschakelt, gebruikt spaties in plaats van een tab voor inspringing."
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
-msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Convert shapes into ones that can be defined identically, but have a shorter representation, if possible."
@@ -1317,20 +1329,16 @@ msgstr "XML Importeren"
 msgid "Paste XML"
 msgstr "XML Plakken"
 
-#: src/ui_widgets/transform_field.gd
-msgid "No transforms"
-msgstr "Geen transformaties"
-
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Apply the matrix"
 msgstr "Matrix toepassen"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 #, fuzzy
 msgid "Insert before"
 msgstr "Ervoor Bijvoegen"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "New transform"
 msgstr "Nieuwe transformatie"
 

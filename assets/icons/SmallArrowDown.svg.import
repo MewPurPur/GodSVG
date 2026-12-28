@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/SmallArrowDown.svg-8a83a9f0fe9e05aad940a1a4dc
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

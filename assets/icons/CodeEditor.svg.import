@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/CodeEditor.svg-0e7e65ddead32356f4603181bf8c37
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

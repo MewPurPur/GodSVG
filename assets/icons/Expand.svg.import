@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/Expand.svg-54a09277a628926ed67d8eb42ef8926e.d
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

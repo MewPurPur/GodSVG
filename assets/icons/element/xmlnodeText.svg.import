@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/xmlnodeText.svg-1f05904b91e0239ca71b1204fe366
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

@@ -80,11 +80,11 @@ msgstr "Obnovi"
 msgid "View in Inspector"
 msgstr "Ogled v nadzorniku"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Convert to"
 msgstr "Pretvori v"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Insert after"
 msgstr "Vstavi za/po"
 
@@ -237,11 +237,11 @@ msgstr "Ta skupina nima elementov."
 msgid "This group has only one element."
 msgstr "Ta skupina ima samo en element."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Doesn't describe an SVG."
 msgstr "Ne opisuje SVG-ja."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Improper nesting."
 msgstr "Nepravilna ugnezditev."
 
@@ -507,7 +507,7 @@ msgid "Add preview"
 msgstr "Dodaj predogled"
 
 #: src/ui_parts/previews.gd src/ui_widgets/palette_config.gd
-#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_list_popup.gd
 #: src/utils/TranslationUtils.gd
 msgid "Delete"
 msgstr "Izbriši"
@@ -630,6 +630,10 @@ msgstr "Na voljo so nove različice!"
 msgid "Copy email"
 msgstr "Kopiraj e-poštni naslov"
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr ""
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr "Ustvari"
@@ -674,6 +678,10 @@ msgstr "Nazaj na izbirnik barv"
 #: src/ui_widgets/color_utilities_area.gd
 msgid "Search color"
 msgstr "Išči po barvi"
+
+#: src/ui_widgets/dasharray_field.gd src/ui_widgets/transform_list_field.gd
+msgid "No transforms"
+msgstr "Brez transformacij"
 
 #: src/ui_widgets/export_properties_jpg.gd
 #: src/ui_widgets/export_properties_raster_lossless.gd
@@ -835,6 +843,14 @@ msgstr "Dodaj bližnjico"
 msgid "Press keys…"
 msgstr "Pritisnite tipke …"
 
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgstr "Določa, kako se atributi in vsebina SVG prikažejo v vmesniku GodSVG."
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgstr "Določa, kako so atributi in vsebina SVG oblikovani pri shranjevanju datoteke."
+
 #. Refers to the formatter used for GodSVG's code editor.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Editor formatter"
@@ -846,16 +862,20 @@ msgid "Export formatter"
 msgstr "Izvozni oblikovalnik"
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content appear in the GodSVG interface."
-msgstr "Določa, kako se atributi in vsebina SVG prikažejo v vmesniku GodSVG."
+msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
+msgstr "Določa nastavitve za privzeti optimizator, ki se uporablja pri ročnem izvajanju dejanja \"{optimize}\"."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content are formatted when saving the file."
-msgstr "Določa, kako so atributi in vsebina SVG oblikovani pri shranjevanju datoteke."
+msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
+msgstr "Optimizatorji lahko spremenijo strukturo datoteke SVG in njene kompleksne atribute, kot so podatki o poti. Te spremembe zmanjšajo kompleksnost datoteke SVG, kar običajno vodi do zmanjšanja velikosti datoteke, vendar so lahko v primerjavi z ročno optimizacijo datoteke SVG uničujoče in motijo ​​prihodnje urejanje."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Preset"
 msgstr "Prednastavitev"
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines the default values of the formatter configs."
+msgstr "Določa privzete vrednosti konfiguracij oblikovalnika."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Add trailing newline"
@@ -926,6 +946,10 @@ msgid "Remove spacing after flags"
 msgstr "Odstrani razmik za zastavicami"
 
 #: src/ui_widgets/settings_content_generic.gd
+msgid "Add newline between commands"
+msgstr ""
+
+#: src/ui_widgets/settings_content_generic.gd
 msgid "Remove consecutive commands"
 msgstr "Odstrani zaporedne ukaze"
 
@@ -936,10 +960,6 @@ msgstr "Preoblikuj sezname"
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove unnecessary parameters"
 msgstr "Odstrani nepotrebne parametre"
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
-msgstr "Določa nastavitve za privzeti optimizator, ki se uporablja pri ročnem izvajanju dejanja \"{optimize}\"."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove comments"
@@ -1068,7 +1088,7 @@ msgstr "Izbirni pravokotnik"
 msgid "Speed"
 msgstr "Hitrost"
 
-#. Refers to the selection rectangle's animated dashed stroke.
+#. Refers to the dashes of a dashed stroke.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Dash length"
 msgstr "Dolžina pomišljaja"
@@ -1202,16 +1222,8 @@ msgid "Formatters can change the formatting of the SVG's content and attributes.
 msgstr "Oblikovalniki lahko spremenijo oblikovanje vsebine in atributov datoteke SVG. Te spremembe ne vplivajo na njeno strukturo ali strukturo bolj kompleksnih atributov, kot so podatki o poti. Oblikovalnike je mogoče konfigurirati tako, da je datoteka SVG lepša ali bolj kompaktna."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the default values of the formatter configs."
-msgstr "Določa privzete vrednosti konfiguracij oblikovalnika."
-
-#: src/ui_widgets/settings_content_generic.gd
 msgid "When enabled, uses spaces instead of a single tab for indentation."
 msgstr "Ko je omogočeno, se za zamik namesto enega samega tabulatorja uporabljajo presledki."
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
-msgstr "Optimizatorji lahko spremenijo strukturo datoteke SVG in njene kompleksne atribute, kot so podatki o poti. Te spremembe zmanjšajo kompleksnost datoteke SVG, kar običajno vodi do zmanjšanja velikosti datoteke, vendar so lahko v primerjavi z ročno optimizacijo datoteke SVG uničujoče in motijo ​​prihodnje urejanje."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Convert shapes into ones that can be defined identically, but have a shorter representation, if possible."
@@ -1286,19 +1298,15 @@ msgstr "Uvozi XML"
 msgid "Paste XML"
 msgstr "Prilepi XML"
 
-#: src/ui_widgets/transform_field.gd
-msgid "No transforms"
-msgstr "Brez transformacij"
-
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Apply the matrix"
 msgstr "Uporabi matriko"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Insert before"
 msgstr "Vstavi pred"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "New transform"
 msgstr "Nova transformacija"
 
