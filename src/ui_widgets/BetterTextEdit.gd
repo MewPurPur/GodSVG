@@ -200,7 +200,7 @@ func _gui_input(event: InputEvent) -> void:
 	
 	if ShortcutUtils.is_action_pressed(event, "select_all", true):
 		accept_event()
-		if event.is_echo() or not has_focus(true):
+		if event.is_echo() or not has_focus():
 			return
 		menu_option(MENU_SELECT_ALL)
 		return
@@ -209,7 +209,7 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	
 	if ShortcutUtils.is_action_pressed(event, "ui_cancel"):
-		if has_focus(true):
+		if has_focus():
 			accept_event()
 		release_focus()
 		return

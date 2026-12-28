@@ -22,10 +22,12 @@ var hovered_email: String
 func _ready() -> void:
 	mouse_exited.connect(remove_copy_button)
 
+var last_clipboard := ""
 func _process(_delta: float) -> void:
 	for item in items:
 		var email := get_email(item)
-		if not email.is_empty() and Utils.get_clipboard_web_safe() != email:
+		if not email.is_empty() and Utils.get_clipboard_web_safe() != last_clipboard:
+			last_clipboard = Utils.get_clipboard_web_safe()
 			queue_redraw()
 			return
 
