@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/Languages.svg-56e992e4c3e11801226f5281fef7e60
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

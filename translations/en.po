@@ -79,11 +79,11 @@ msgstr ""
 msgid "View in Inspector"
 msgstr ""
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Convert to"
 msgstr ""
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Insert after"
 msgstr ""
 
@@ -234,11 +234,11 @@ msgstr ""
 msgid "This group has only one element."
 msgstr ""
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Doesn't describe an SVG."
 msgstr ""
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Improper nesting."
 msgstr ""
 
@@ -504,7 +504,7 @@ msgid "Add preview"
 msgstr ""
 
 #: src/ui_parts/previews.gd src/ui_widgets/palette_config.gd
-#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_list_popup.gd
 #: src/utils/TranslationUtils.gd
 msgid "Delete"
 msgstr ""
@@ -627,6 +627,10 @@ msgstr ""
 msgid "Copy email"
 msgstr ""
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr ""
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr ""
@@ -670,6 +674,10 @@ msgstr ""
 
 #: src/ui_widgets/color_utilities_area.gd
 msgid "Search color"
+msgstr ""
+
+#: src/ui_widgets/dasharray_field.gd src/ui_widgets/transform_list_field.gd
+msgid "No transforms"
 msgstr ""
 
 #: src/ui_widgets/export_properties_jpg.gd
@@ -831,6 +839,14 @@ msgstr ""
 msgid "Press keys…"
 msgstr ""
 
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgstr ""
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgstr ""
+
 #. Refers to the formatter used for GodSVG's code editor.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Editor formatter"
@@ -842,15 +858,19 @@ msgid "Export formatter"
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Preset"
+msgstr ""
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines the default values of the formatter configs."
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
@@ -922,6 +942,10 @@ msgid "Remove spacing after flags"
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
+msgid "Add newline between commands"
+msgstr ""
+
+#: src/ui_widgets/settings_content_generic.gd
 msgid "Remove consecutive commands"
 msgstr ""
 
@@ -931,10 +955,6 @@ msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove unnecessary parameters"
-msgstr ""
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
@@ -1064,7 +1084,7 @@ msgstr ""
 msgid "Speed"
 msgstr ""
 
-#. Refers to the selection rectangle's animated dashed stroke.
+#. Refers to the dashes of a dashed stroke.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Dash length"
 msgstr ""
@@ -1197,15 +1217,7 @@ msgid "Formatters can change the formatting of the SVG's content and attributes.
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the default values of the formatter configs."
-msgstr ""
-
-#: src/ui_widgets/settings_content_generic.gd
 msgid "When enabled, uses spaces instead of a single tab for indentation."
-msgstr ""
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
@@ -1280,19 +1292,15 @@ msgstr ""
 msgid "Paste XML"
 msgstr ""
 
-#: src/ui_widgets/transform_field.gd
-msgid "No transforms"
-msgstr ""
-
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Apply the matrix"
 msgstr ""
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Insert before"
 msgstr ""
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "New transform"
 msgstr ""
 

@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/Undo.svg-cf90b08882c5b785e9e31418171ad387.dpi
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

@@ -80,12 +80,12 @@ msgstr "Wiederherstellen"
 msgid "View in Inspector"
 msgstr "Im Inspektor anzeigen"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 #, fuzzy
 msgid "Convert to"
 msgstr "Konvertieren zu"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 #, fuzzy
 msgid "Insert after"
 msgstr "Danach einsetzen"
@@ -242,11 +242,11 @@ msgstr "Diese Gruppe hat keine Elemente."
 msgid "This group has only one element."
 msgstr "Diese Gruppe hat nur ein Element."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Doesn't describe an SVG."
 msgstr "Beschreibt kein SVG."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Improper nesting."
 msgstr "Ungültige Formatierung."
 
@@ -516,7 +516,7 @@ msgid "Add preview"
 msgstr "Farbe hinzufügen"
 
 #: src/ui_parts/previews.gd src/ui_widgets/palette_config.gd
-#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_list_popup.gd
 #: src/utils/TranslationUtils.gd
 msgid "Delete"
 msgstr "Löschen"
@@ -643,6 +643,10 @@ msgstr "Neue Versionen verfügbar!"
 msgid "Copy email"
 msgstr "Pfad kopieren"
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr ""
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr "Erstellen"
@@ -691,6 +695,10 @@ msgstr "Farbauswahl"
 #: src/ui_widgets/color_utilities_area.gd
 msgid "Search color"
 msgstr "Farbe suchen"
+
+#: src/ui_widgets/dasharray_field.gd src/ui_widgets/transform_list_field.gd
+msgid "No transforms"
+msgstr "Keine Transformationen"
 
 #: src/ui_widgets/export_properties_jpg.gd
 #: src/ui_widgets/export_properties_raster_lossless.gd
@@ -857,6 +865,16 @@ msgstr "Tastenkombination hinzufügen"
 msgid "Press keys…"
 msgstr "Drücke Tasten…"
 
+#: src/ui_widgets/settings_content_generic.gd
+#, fuzzy
+msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgstr "Verändert den Skalierungsfaktor der Benutzeroberfläche."
+
+#: src/ui_widgets/settings_content_generic.gd
+#, fuzzy
+msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgstr "Verändert den Skalierungsfaktor der Benutzeroberfläche."
+
 #. Refers to the formatter used for GodSVG's code editor.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Editor formatter"
@@ -868,18 +886,21 @@ msgid "Export formatter"
 msgstr "Export-Formatierer"
 
 #: src/ui_widgets/settings_content_generic.gd
-#, fuzzy
-msgid "Determines how SVG attributes and content appear in the GodSVG interface."
-msgstr "Verändert den Skalierungsfaktor der Benutzeroberfläche."
+msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
+msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
-#, fuzzy
-msgid "Determines how SVG attributes and content are formatted when saving the file."
-msgstr "Verändert den Skalierungsfaktor der Benutzeroberfläche."
+msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
+msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Preset"
 msgstr "Voreinstellung"
+
+#: src/ui_widgets/settings_content_generic.gd
+#, fuzzy
+msgid "Determines the default values of the formatter configs."
+msgstr "Verändert den Skalierungsfaktor der Benutzeroberfläche."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Add trailing newline"
@@ -951,6 +972,10 @@ msgid "Remove spacing after flags"
 msgstr "Leerplätze nach Eigenschaften (flag) entfernen"
 
 #: src/ui_widgets/settings_content_generic.gd
+msgid "Add newline between commands"
+msgstr ""
+
+#: src/ui_widgets/settings_content_generic.gd
 msgid "Remove consecutive commands"
 msgstr "Aufeinanderfolgende Befehle entfernen"
 
@@ -961,10 +986,6 @@ msgstr "Transformationlisten"
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove unnecessary parameters"
 msgstr "Unnötige Parameter entfernen"
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
-msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
 #, fuzzy
@@ -1103,7 +1124,7 @@ msgstr "Bild auswählen"
 msgid "Speed"
 msgstr ""
 
-#. Refers to the selection rectangle's animated dashed stroke.
+#. Refers to the dashes of a dashed stroke.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Dash length"
 msgstr ""
@@ -1241,16 +1262,7 @@ msgid "Formatters can change the formatting of the SVG's content and attributes.
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
-#, fuzzy
-msgid "Determines the default values of the formatter configs."
-msgstr "Verändert den Skalierungsfaktor der Benutzeroberfläche."
-
-#: src/ui_widgets/settings_content_generic.gd
 msgid "When enabled, uses spaces instead of a single tab for indentation."
-msgstr ""
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
 msgstr ""
 
 #: src/ui_widgets/settings_content_generic.gd
@@ -1331,20 +1343,16 @@ msgstr "XML importieren"
 msgid "Paste XML"
 msgstr "XML einfügen"
 
-#: src/ui_widgets/transform_field.gd
-msgid "No transforms"
-msgstr "Keine Transformationen"
-
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Apply the matrix"
 msgstr "Die Matrix anwenden"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 #, fuzzy
 msgid "Insert before"
 msgstr "Davor einsetzen"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "New transform"
 msgstr "Neue Transformation"
 

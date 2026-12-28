@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/Edit.svg-40006b452883af7dafa16974b9dda14a.dpi
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

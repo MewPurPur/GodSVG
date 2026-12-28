@@ -79,11 +79,11 @@ msgstr "Bring it bak"
 msgid "View in Inspector"
 msgstr "Stare at it in da inspector"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Convert to"
 msgstr "Convert 2"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Insert after"
 msgstr "Put it aftr dis"
 
@@ -234,11 +234,11 @@ msgstr "Dis gruup haz only emptehnes."
 msgid "This group has only one element."
 msgstr "Dis group has wun element. Why u even groupin dis?"
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Doesn't describe an SVG."
 msgstr "Iz not describin an SVG!!"
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Improper nesting."
 msgstr "Nesting iz borkd!!! Kittehz in the wrong kittehz."
 
@@ -504,7 +504,7 @@ msgid "Add preview"
 msgstr "Addd purrview"
 
 #: src/ui_parts/previews.gd src/ui_widgets/palette_config.gd
-#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_list_popup.gd
 #: src/utils/TranslationUtils.gd
 msgid "Delete"
 msgstr "Delet"
@@ -627,6 +627,10 @@ msgstr "We find new GodSVG!!"
 msgid "Copy email"
 msgstr "Copy teh email"
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr "Teh email is copyd"
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr "Makey"
@@ -671,6 +675,10 @@ msgstr "Bak 2 teh colr picker"
 #: src/ui_widgets/color_utilities_area.gd
 msgid "Search color"
 msgstr "Hunt 4 colr"
+
+#: src/ui_widgets/dasharray_field.gd src/ui_widgets/transform_list_field.gd
+msgid "No transforms"
+msgstr "No transfurms"
 
 #: src/ui_widgets/export_properties_jpg.gd
 #: src/ui_widgets/export_properties_raster_lossless.gd
@@ -831,6 +839,14 @@ msgstr "Add shortcut"
 msgid "Press keys…"
 msgstr "Pres keyz…"
 
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgstr "Deturminz how SVG atributz N content lookz in teh GodSVG interface!!"
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgstr "Deturminz how SVG atributz N content get fomatd wen saevin da file"
+
 #. Refers to the formatter used for GodSVG's code editor.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Editor formatter"
@@ -842,16 +858,20 @@ msgid "Export formatter"
 msgstr "Export fomatter"
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content appear in the GodSVG interface."
-msgstr "Deturminz how SVG atributz N content lookz in teh GodSVG interface!!"
+msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
+msgstr "Setz up teh defolt optimayzur fing wen u manually run teh \"{optimize}\" action. Do teh optimeezin stuff gud!!"
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content are formatted when saving the file."
-msgstr "Deturminz how SVG atributz N content get fomatd wen saevin da file"
+msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
+msgstr "Da real fancy smurt cat came bak 2 xplain dis one, dis wat it said: \"Ahem. Optimayzurz may alter teh underlyng SVG strukture an complex attrubyootz, includin teh vexatiously elaborate pafdayta. Such transmutashunz reduce teh overall structural complexity an oft result in smaller filez, which iz, by all reasonable metricz, quite delightfool. However, dis process may be destructiv, potentially compromisin future edityng in exchange 4 computational elegance. Manual optimayzashun, while more laborintensive, affords teh discerning kitteh greater control ova which semantic featurez remain intact.\" Teh cat sed dat then knocked over teh thesaurus from da table, but we tinks it sed evrifing importunt."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Preset"
 msgstr "Preset"
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines the default values of the formatter configs."
+msgstr "Deturminz how teh SVG fomatter workz by defolt!!"
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Add trailing newline"
@@ -922,6 +942,10 @@ msgid "Remove spacing after flags"
 msgstr "Yeet da spaceyz aftr flagz"
 
 #: src/ui_widgets/settings_content_generic.gd
+msgid "Add newline between commands"
+msgstr "Make big empteh line separate commandz"
+
+#: src/ui_widgets/settings_content_generic.gd
 msgid "Remove consecutive commands"
 msgstr "Yeet commandz wen dey follow one anotter"
 
@@ -932,10 +956,6 @@ msgstr "Transfurm lists"
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove unnecessary parameters"
 msgstr "Yeet parameterz no cat nedz"
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
-msgstr "Setz up teh defolt optimayzur fing wen u manually run teh \"{optimize}\" action. Do teh optimeezin stuff gud!!"
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove comments"
@@ -1064,7 +1084,7 @@ msgstr "Rectangl of snatchd fing"
 msgid "Speed"
 msgstr "Spede"
 
-#. Refers to the selection rectangle's animated dashed stroke.
+#. Refers to the dashes of a dashed stroke.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Dash length"
 msgstr "How long teh dash"
@@ -1197,16 +1217,8 @@ msgid "Formatters can change the formatting of the SVG's content and attributes.
 msgstr "Da fancy edumacated kitteh wuz brought in 2 translate dis wun, but den it saw all teh big wurdz an runned away. Fomatterz can change how teh SVG content an attributz lookz wifout messing wif teh strukture or big scary pafdayta. Can mak SVG purdy or smol. I tink."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the default values of the formatter configs."
-msgstr "Deturminz how teh SVG fomatter workz by defolt!!"
-
-#: src/ui_widgets/settings_content_generic.gd
 msgid "When enabled, uses spaces instead of a single tab for indentation."
 msgstr "Wen turnd on, put few small spaceyz insted of big tab. Liek \"mew mew mew mew\", instead of \"MEEOOWWW\"!!"
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
-msgstr "Da real fancy smurt cat came bak 2 xplain dis one, dis wat it said: \"Ahem. Optimayzurz may alter teh underlyng SVG strukture an complex attrubyootz, includin teh vexatiously elaborate pafdayta. Such transmutashunz reduce teh overall structural complexity an oft result in smaller filez, which iz, by all reasonable metricz, quite delightfool. However, dis process may be destructiv, potentially compromisin future edityng in exchange 4 computational elegance. Manual optimayzashun, while more laborintensive, affords teh discerning kitteh greater control ova which semantic featurez remain intact.\" Teh cat sed dat then knocked over teh thesaurus from da table, but we tinks it sed evrifing importunt."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Convert shapes into ones that can be defined identically, but have a shorter representation, if possible."
@@ -1280,19 +1292,15 @@ msgstr "Import XML"
 msgid "Paste XML"
 msgstr "Paste XML"
 
-#: src/ui_widgets/transform_field.gd
-msgid "No transforms"
-msgstr "No transfurms"
-
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Apply the matrix"
 msgstr "Do da matrix"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Insert before"
 msgstr "Put it befor dis"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "New transform"
 msgstr "New transfurm"
 

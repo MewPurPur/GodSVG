@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/QuestionMark.svg-df448d271c6b8fa0659330eda85b
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

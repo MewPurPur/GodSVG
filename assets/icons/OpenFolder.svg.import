@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/OpenFolder.svg-db8ccfafc61095e1348d9d50464796
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

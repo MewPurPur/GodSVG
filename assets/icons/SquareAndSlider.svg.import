@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/SquareAndSlider.svg-bc810313b5eac7d9f2b1df1d2
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

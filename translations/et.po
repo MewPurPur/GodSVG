@@ -79,11 +79,11 @@ msgstr "Taasta"
 msgid "View in Inspector"
 msgstr "Näita inspektoris"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Convert to"
 msgstr "Teisenda"
 
-#: src/autoload/State.gd src/ui_widgets/transform_popup.gd
+#: src/autoload/State.gd src/ui_widgets/transform_list_popup.gd
 msgid "Insert after"
 msgstr "Lisa peale"
 
@@ -236,11 +236,11 @@ msgstr "Grupis pole ühtegi elementi."
 msgid "This group has only one element."
 msgstr "Grupis on ainult üks element."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Doesn't describe an SVG."
 msgstr "Ei kirjelda SVGd."
 
-#: src/data_classes/SVGParser.gd
+#: src/data_classes/ParserSVG.gd
 msgid "Improper nesting."
 msgstr "Vigane pesitsus."
 
@@ -506,7 +506,7 @@ msgid "Add preview"
 msgstr "Lisa eelvaade"
 
 #: src/ui_parts/previews.gd src/ui_widgets/palette_config.gd
-#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/setting_shortcut.gd src/ui_widgets/transform_list_popup.gd
 #: src/utils/TranslationUtils.gd
 msgid "Delete"
 msgstr "Kustuta"
@@ -629,6 +629,10 @@ msgstr "Uuem versioon on saadaval!"
 msgid "Copy email"
 msgstr "Kopeeri e-posti aadress"
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr ""
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr "Loo"
@@ -673,6 +677,10 @@ msgstr "Tagasi värvivalijasse"
 #: src/ui_widgets/color_utilities_area.gd
 msgid "Search color"
 msgstr "Otsi värvi"
+
+#: src/ui_widgets/dasharray_field.gd src/ui_widgets/transform_list_field.gd
+msgid "No transforms"
+msgstr "Puudub teisendus"
 
 #: src/ui_widgets/export_properties_jpg.gd
 #: src/ui_widgets/export_properties_raster_lossless.gd
@@ -833,6 +841,14 @@ msgstr "Lisa kiirklahv"
 msgid "Press keys…"
 msgstr "Vajuta klahve…"
 
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content appear in the GodSVG interface."
+msgstr "Määrab kuidas SVG atribuudid ja sisu näevad välja GodSVG kasutajaliideses."
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines how SVG attributes and content are formatted when saving the file."
+msgstr "Määrab kuidas SVG atribuudid ja sisu vormindatakse kui see failina salvestatakse."
+
 #. Refers to the formatter used for GodSVG's code editor.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Editor formatter"
@@ -844,16 +860,20 @@ msgid "Export formatter"
 msgstr "Ekspordi vormindus"
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content appear in the GodSVG interface."
-msgstr "Määrab kuidas SVG atribuudid ja sisu näevad välja GodSVG kasutajaliideses."
+msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
+msgstr "Määrab vaikeoptimeerija sätted, mida kasutatakse kui käivitatakse \"{optimize}\" toiming."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines how SVG attributes and content are formatted when saving the file."
-msgstr "Määrab kuidas SVG atribuudid ja sisu vormindatakse kui see failina salvestatakse."
+msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
+msgstr "Optimeerijad saavad muuta SVG sisu ja keerulisemate atribuutide, näiteks pathdata struktuuri. Need muudatused vähendavad SVG keerukust, tavaliselt vähendades nii selle faili suurust. Muudatused võivad olla destruktiivsed ja teha SVG redigeerimise keeruliseks."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Preset"
 msgstr "Eelseadistus"
+
+#: src/ui_widgets/settings_content_generic.gd
+msgid "Determines the default values of the formatter configs."
+msgstr "Määrab koodi esiletöstja konfiguratsiooni vaikeväärtused."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Add trailing newline"
@@ -924,6 +944,10 @@ msgid "Remove spacing after flags"
 msgstr "Eemalda tühikud omaduste (flags) järelt"
 
 #: src/ui_widgets/settings_content_generic.gd
+msgid "Add newline between commands"
+msgstr ""
+
+#: src/ui_widgets/settings_content_generic.gd
 msgid "Remove consecutive commands"
 msgstr "Eemalda järjestikused samasugused käsud"
 
@@ -934,10 +958,6 @@ msgstr "Teisendused"
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove unnecessary parameters"
 msgstr "Eemalda ebavajalikud parameetrid"
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the settings for the default optimizer, used when manually running the \"{optimize}\" action."
-msgstr "Määrab vaikeoptimeerija sätted, mida kasutatakse kui käivitatakse \"{optimize}\" toiming."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Remove comments"
@@ -1066,7 +1086,7 @@ msgstr "Valiku ristkülik"
 msgid "Speed"
 msgstr "Kiirus"
 
-#. Refers to the selection rectangle's animated dashed stroke.
+#. Refers to the dashes of a dashed stroke.
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Dash length"
 msgstr "Kriipsu pikkus"
@@ -1199,16 +1219,8 @@ msgid "Formatters can change the formatting of the SVG's content and attributes.
 msgstr "Vormindajad saavad muuta SVG sisu ja atribuutide vormindust. Need muudatused ei mõjuta selle struktuuri ega keerulisemate atribuutide, näiteks pathdata struktuuri. Vormindajaid saab konfigureerida SVG ilusamaks või kompaktsemaks muutmiseks."
 
 #: src/ui_widgets/settings_content_generic.gd
-msgid "Determines the default values of the formatter configs."
-msgstr "Määrab koodi esiletöstja konfiguratsiooni vaikeväärtused."
-
-#: src/ui_widgets/settings_content_generic.gd
 msgid "When enabled, uses spaces instead of a single tab for indentation."
 msgstr "Sisselülitamisel kasutab taane jaoks tühikuid tabelduse asemel."
-
-#: src/ui_widgets/settings_content_generic.gd
-msgid "Optimizers can change the structure of the SVG and its complex attributes, such as pathdata. These changes reduce the SVG's complexity, usually leading to reductions in file size, but may be destructive and disrupt future editing, compared to optimizing the SVG manually."
-msgstr "Optimeerijad saavad muuta SVG sisu ja keerulisemate atribuutide, näiteks pathdata struktuuri. Need muudatused vähendavad SVG keerukust, tavaliselt vähendades nii selle faili suurust. Muudatused võivad olla destruktiivsed ja teha SVG redigeerimise keeruliseks."
 
 #: src/ui_widgets/settings_content_generic.gd
 msgid "Convert shapes into ones that can be defined identically, but have a shorter representation, if possible."
@@ -1282,19 +1294,15 @@ msgstr "Impordi XML"
 msgid "Paste XML"
 msgstr "Kleebi XML"
 
-#: src/ui_widgets/transform_field.gd
-msgid "No transforms"
-msgstr "Puudub teisendus"
-
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Apply the matrix"
 msgstr "Rakenda maatriks"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "Insert before"
 msgstr "Lisa enne"
 
-#: src/ui_widgets/transform_popup.gd
+#: src/ui_widgets/transform_list_popup.gd
 msgid "New transform"
 msgstr "Uus teisendus"
 

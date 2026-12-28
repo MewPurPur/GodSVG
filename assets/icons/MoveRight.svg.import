@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/MoveRight.svg-f087fa8ed4fefe59d4b125ba137eee2
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/DotPatternSegment.svg-014783b79e9ccf4aa6aad42
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

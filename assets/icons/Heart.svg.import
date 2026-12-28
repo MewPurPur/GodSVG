@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/Heart.svg-0ab6963a35d0b59270531cd65b47ee68.dp
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

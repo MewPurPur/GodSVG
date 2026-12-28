@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/SmallMore.svg-498d9628e37505d7aed18d97a65e9a4
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

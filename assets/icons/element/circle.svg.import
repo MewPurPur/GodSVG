@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/circle.svg-254daa85021abdd2364d2dd025bedc16.d
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true

@@ -627,6 +627,10 @@ msgstr "发现新版本!"
 msgid "Copy email"
 msgstr "复制电邮"
 
+#: src/ui_widgets/PanelGrid.gd
+msgid "Email copied"
+msgstr ""
+
 #: src/ui_widgets/choose_name_dialog.gd
 msgid "Create"
 msgstr "创建"

@@ -15,4 +15,6 @@ dest_files=["res://.godot/imported/Inspector.svg-16dc105bb2fde5191bb55e4179b5044
 base_scale=1.0
 saturation=1.0
 color_map={}
+fix_alpha_border=false
+premult_alpha=false
 compress=true
